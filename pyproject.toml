@@ -1,0 +1,71 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "document-processor"
+version = "0.1.0"
+description = "Professional three-layer scaffold for a multi-agent document processing template project."
+readme = "README.md"
+requires-python = ">=3.14"
+license = { text = "Proprietary" }
+authors = [{ name = "Rodrigo Aranda Fernandez" }]
+dependencies = [
+    "pdfplumber>=0.11.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "coverage[toml]>=7.8.0",
+    "mypy>=1.16.0",
+    "pytest>=9.0.3",
+    "pytest-asyncio>=1.1.0",
+    "ruff>=0.11.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/document_processor"]
+
+[tool.coverage.run]
+branch = true
+source = ["document_processor"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+skip_covered = false
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers --strict-config"
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+packages = ["document_processor"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py314"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "N",
+    "UP",
+    "B",
+    "A",
+    "C4",
+    "RUF",
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"

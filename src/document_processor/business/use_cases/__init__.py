@@ -1,0 +1,2 @@
+"""Business use-case contracts."""
+
